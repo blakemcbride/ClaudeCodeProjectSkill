@@ -95,10 +95,14 @@ that is not fresh, give that same "start a fresh session first" answer.
 5. **Correct `PROJECTS.md`** for anything step 3 proved stale (delete items that are done, fix the `Where:` line), and tell the user what was corrected. Never
    delete the entry itself or its note, even when no items are left.
 
-6. **Then do what the user asked.** If they only asked where things stand, stop
-   after the report. If they asked to continue, carry on with the next step,
-   following the project's own working instructions and using the skill that
-   covers a step when one exists.
+6. **Then stop and wait.** Resuming loads the project; it is not a request to
+   work on it. After the report and the step 5 corrections, change nothing
+   else and start no outstanding item, including one marked as yours or
+   named on the `Next:` line. This holds over any general instruction to
+   keep working. The one exception is a request that itself names the work
+   to do ("resume X and fix the Y item"): do that work and only that work,
+   following the project's own working instructions and using the skill
+   that covers a step when one exists.
 
 ## When the work is done or paused
 

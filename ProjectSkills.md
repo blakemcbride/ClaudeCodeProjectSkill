@@ -6,7 +6,7 @@ manage the written record of each piece of work:
 | Skill | What it does | When to use it |
 |---|---|---|
 | `/new-project <name>` | Alias for `/resume-project`. | First thing in a fresh session. |
-| `/resume-project <name>` | Reads a piece of work's written state and reports where it stands, then continues it. | First thing in a fresh session; a status-only question works in any session. |
+| `/resume-project <name>` | Reads a piece of work's written state, reports where it stands, and waits to be told what to work on. | First thing in a fresh session; a status-only question works in any session. |
 | `/save-project` | Saves where the project stands right now, then the work continues. | Any time, including mid-work, and before closing a session. |
 | `/list-projects [words]` | Briefly lists the recorded pieces of work, names only. Changes nothing. | Any time. |
 | `/describe-project <name>` | Gives the detail of one piece of work from its entry and note. Changes nothing. | Any time. |
@@ -161,8 +161,10 @@ fresh session first" answer.
 5. **Correct `PROJECTS.md`** where step 3 proved it stale, and say what was
    corrected. It never deletes the entry or the note.
 
-6. **Do what was asked.** For a status question it stops after the report.
-   Otherwise it carries on with the next step.
+6. **Stop and wait.** Resuming loads the project; it does not start work on
+   it. After the report it changes nothing more and starts no outstanding
+   item until told which one. Only a request that itself names the work
+   ("resume X and fix the Y item") is carried out, and only that work.
 
 ## /new-project
 

@@ -39,7 +39,7 @@ you like, and start the next one by reading the record back.
 | Skill | What it does |
 |---|---|
 | `/save-project` | Saves where the project stands right now. It can be run at any time, including in the middle of work, and the work then continues. |
-| `/resume-project <name>` | In a fresh session, reads the project's saved state, checks it against version control, reports where things stand, and continues the work. |
+| `/resume-project <name>` | In a fresh session, reads the project's saved state, checks it against version control, reports where things stand, and waits to be told what to work on. |
 | `/new-project <name>` | Alias for `/resume-project`. |
 | `/list-projects [words]` | Lists the names of the recorded projects. Changes nothing. |
 | `/describe-project <name>` | Shows the detail of one project from its saved state. Changes nothing. |
