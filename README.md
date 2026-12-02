@@ -13,7 +13,7 @@ problems:
    Claude Code's own directories, which may not be backed up with your
    project.
 
-These thirteen skills manage what they call *projects*. A project does
+These fourteen skills manage what they call *projects*. A project does
 essentially what session save and resume does, without those three
 shortcomings:
 
@@ -41,6 +41,7 @@ you like, and start the next one by reading the record back.
 | `/save-project` | Saves where the project stands right now. It can be run at any time, including in the middle of work, and the work then continues. |
 | `/resume-project <name>` | In a fresh session, reads the project's saved state, checks it against version control, reports where things stand, and waits to be told what to work on. |
 | `/new-project <name>` | Alias for `/resume-project`. |
+| `/load-project <name>` | Alias for `/resume-project`. |
 | `/list-projects [words]` | Lists the names of the recorded projects. Changes nothing. |
 | `/describe-project <name>` | Shows the detail of one project from its saved state. Changes nothing. |
 | `/status-projects [words]` | Shows one line per project: its name, its next step and how many items are outstanding. Changes nothing. |
@@ -72,7 +73,7 @@ Both are ordinary Markdown files that you can read and edit yourself. They
 are kept in your project, not in Claude Code's own directories, so nothing
 Claude Code cleans up can remove them.
 
-Three rules run through all thirteen skills:
+Three rules run through all fourteen skills:
 
 - **A project is never finished.** More corrections and enhancements are
   always possible, so no skill marks a project as done or closed.
@@ -114,7 +115,7 @@ On Windows:
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-This copies the thirteen skill directories to `~/.claude/skills`
+This copies the fourteen skill directories to `~/.claude/skills`
 (`%USERPROFILE%\.claude\skills` on Windows), where Claude Code looks for
 skills, so they work in every project on your machine. If
 `CLAUDE_CONFIG_DIR` is set, the script uses it in place of `~/.claude`.
@@ -131,11 +132,11 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Project C:\path\to\your\pr
 
 That installs into the project's own `.claude/skills`.
 
-Start a new Claude Code session. `/skills` lists the thirteen, and `/list-projects`
+Start a new Claude Code session. `/skills` lists the fourteen, and `/list-projects`
 is a harmless first test: in a project with no `PROJECTS.md` it says so and
 stops.
 
-The script installs all thirteen. They refer to each other by name.
+The script installs all fourteen. They refer to each other by name.
 
 ### Installing with links instead of copies
 
@@ -175,7 +176,8 @@ A typical session:
 The first `/save-project` in a project creates `PROJECTS.md` and `Projects/`.
 If you want them under version control, add them yourself; the skills do not.
 
-`/resume-project` and `/new-project` are meant to be the first thing typed in
+`/resume-project`, `/load-project` and `/new-project` are meant to be the
+first thing typed in
 a fresh session. A skill cannot clear the session it runs in, so when one of
 them is typed in a session that already holds other work, it tells you to
 run `/clear` or start `claude` again first. A question that only asks for
@@ -185,7 +187,7 @@ session.
 ## Update
 
 With copies, pull and run the install script again, with the same options as
-before. It replaces each of the thirteen installed skill directories:
+before. It replaces each of the fourteen installed skill directories:
 
 ```
 git pull

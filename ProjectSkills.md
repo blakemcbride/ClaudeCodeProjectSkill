@@ -1,11 +1,12 @@
 # Project Skills
 
-Thirteen Claude Code skills keep one piece of work to one Claude Code session and
+Fourteen Claude Code skills keep one piece of work to one Claude Code session and
 manage the written record of each piece of work:
 
 | Skill | What it does | When to use it |
 |---|---|---|
 | `/new-project <name>` | Alias for `/resume-project`. | First thing in a fresh session. |
+| `/load-project <name>` | Alias for `/resume-project`. | First thing in a fresh session. |
 | `/resume-project <name>` | Reads a piece of work's written state, reports where it stands, and waits to be told what to work on. | First thing in a fresh session; a status-only question works in any session. |
 | `/save-project` | Saves where the project stands right now, then the work continues. | Any time, including mid-work, and before closing a session. |
 | `/list-projects [words]` | Briefly lists the recorded pieces of work, names only. Changes nothing. | Any time. |
@@ -28,7 +29,7 @@ authority; this document describes them.
 A session kept open for weeks loses detail every time its context is
 compacted. A written state does not. So the state of a project is written
 down with `/save-project`, and a fresh session starts by reading it back
-(`/resume-project` or `/new-project`).
+(`/resume-project`, `/load-project` or `/new-project`).
 
 This also saves tokens. A long or reopened session carries its whole
 history, and that history is sent to the model again on every turn. A fresh
@@ -43,7 +44,7 @@ of where the project stands right now, not an ending.
 The normal cycle:
 
 1. Start `claude` (or run `/clear`).
-2. Type `/resume-project <name>` or `/new-project <name>`.
+2. Type `/resume-project <name>`, `/load-project <name>` or `/new-project <name>`.
 3. Do the work. Type `/save-project` whenever a checkpoint is wanted,
    including in the middle of the work; it saves and the work continues.
 4. Type `/save-project` before closing the session.
@@ -122,7 +123,7 @@ it is typed in. So the skill first looks at the conversation:
   command there. If the session has unsaved work, it says to run
   `/save-project` before clearing. Then it stops.
 
-A bare `/resume-project <name>` or `/new-project <name>`, or any request to
+A bare `/resume-project <name>`, `/load-project <name>` or `/new-project <name>`, or any request to
 resume, pick up, continue or start the work, is not a status-only question.
 Asking to continue after a mid-session status report gets the same "start a
 fresh session first" answer.
@@ -175,6 +176,15 @@ the same name and follows it. Everything in the section above applies,
 including the fresh-session check and the match rules. A name that partly
 matches existing work therefore gets the "is this the work you mean?"
 question, and a name that matches nothing is treated as new work.
+
+## /load-project
+
+Triggered by `/load-project <name>`, "load project <name>" or "load the
+<name> project".
+
+It is an alias and has no steps of its own, exactly like `/new-project`: it
+loads `/resume-project` with the same name and follows it, including the
+fresh-session check and the match rules.
 
 ## /save-project
 

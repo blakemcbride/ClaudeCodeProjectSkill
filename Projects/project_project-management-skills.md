@@ -1,8 +1,8 @@
 # Project management skills
 
-Twelve Claude Code skills that keep the state of each project in plain
-files: `new-project`, `resume-project`, `save-project`, `list-projects`,
-`describe-project`, `status-projects`, `rename-project`, `archive-project`,
+Fourteen Claude Code skills that keep the state of each project in plain
+files: `new-project`, `load-project`, `resume-project`, `save-project`, `list-projects`,
+`describe-project`, `status-projects`, `find-project`, `rename-project`, `archive-project`,
 `unarchive-project`, `merge-project`, `split-project`, `delete-project`. This repository is their one source
 and also keeps this record of the work on them.
 
@@ -41,8 +41,8 @@ and also keeps this record of the work on them.
   nothing is auto-deleted; the memory directory is protected only by the
   current Claude Code version's behavior.
 - **The status file is `PROJECTS.md`** (was `OPEN.md`).
-- **`new-project` is a pure alias** for `resume-project` and holds no steps of
-  its own.
+- **`new-project` and `load-project` are pure aliases** for `resume-project` and hold no steps of
+  their own.
 - **Fresh session first.** `resume-project` (and so `new-project`) refuses to
   run in a session that already holds other work and tells the user to
   `/clear` or start `claude` again. Status-only questions ("where are we on

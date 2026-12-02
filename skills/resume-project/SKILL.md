@@ -32,7 +32,8 @@ housekeeping).
 - **Not fresh, and the user only asked where things stand** ("where are we on
   X", "what is left on X", "status of X"): the check does not apply. Go on
   to the steps and stop after step 5; do not continue the work in this
-  session. A bare `/resume-project <name>` or `/new-project <name>`, or any
+  session. A bare `/resume-project <name>`, `/load-project <name>` or
+  `/new-project <name>`, or any
   request to resume, pick up, continue or start the work, is not a
   status-only question.
 - **Not fresh, anything else** (earlier work, questions or file changes are
