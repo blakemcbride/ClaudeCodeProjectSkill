@@ -1,6 +1,6 @@
 # Project Skills
 
-Twelve Claude Code skills keep one piece of work to one Claude Code session and
+Thirteen Claude Code skills keep one piece of work to one Claude Code session and
 manage the written record of each piece of work:
 
 | Skill | What it does | When to use it |
@@ -11,6 +11,7 @@ manage the written record of each piece of work:
 | `/list-projects [words]` | Briefly lists the recorded pieces of work, names only. Changes nothing. | Any time. |
 | `/describe-project <name>` | Gives the detail of one piece of work from its entry and note. Changes nothing. | Any time. |
 | `/status-projects [words]` | Gives one line per piece of work: its name, its next step and its count of outstanding items. Changes nothing. | Any time. |
+| `/find-project [description]` | Asks a little about a piece of work, then lists and briefly describes the recorded ones that may match, archived ones included. Changes nothing. | Any time, when the name is not remembered. |
 | `/rename-project <name> to <new name>` | Renames a piece of work's entry and note and fixes the references to it. | Any time, on an explicit request only. |
 | `/archive-project <name>` | Sets a piece of work aside: its note moves to `Projects/archive/` with its entry kept inside it. | Any time, on an explicit request only. |
 | `/unarchive-project [name]` | Brings an archived piece of work back, entry and note. | Any time. |
@@ -342,6 +343,49 @@ version control.
 4. **For "what should I work on",** it adds one line naming the projects
    whose next step can be done now, going only by what the entries say.
    Otherwise it adds no commentary and starts no work.
+
+## /find-project
+
+Triggered by `/find-project`, "find project", "find the project about
+<something>", "which project was <something>", "is there a project for
+<something>" or "I can't remember what the project was called".
+
+It is read-only and does not need a fresh session. It is for when the user
+remembers what a piece of work was about but not its name: it matches on
+meaning, where `/list-projects [words]` matches only on the words of the
+title and note name. It reports what the records say and does not check
+them against version control.
+
+### Steps
+
+1. **Ask a little about the project.** With a description already given, in
+   the argument or the request, it asks nothing. Otherwise it asks once, in
+   ordinary text, what the work was about and for anything that would tell
+   it apart: a file, table or screen name, a person or company, roughly
+   when, whether it may be archived. A few words are enough; it does not
+   ask a second round before searching.
+
+2. **Search the records.** It works out the words to look for, the user's
+   own and the others the same thing may be written under, then searches
+   the `PROJECTS.md` entries and the notes in `Projects/` and
+   `Projects/archive/`. For each candidate it reads the entry and the
+   opening of the note, and judges it by what the work is, not by how many
+   words matched. Plans and other documents a note names are not read.
+
+3. **List the projects that may match,** the most likely first and at most
+   seven: the name and title, one or two lines on what the work is and
+   where it stands, and a few words on why it may match. An archived
+   project is marked `(archived)` and a note with no entry `(no entry)`.
+   With more than seven it says how many more there are; when one is
+   clearly the project meant it says so.
+
+4. **If nothing matches,** it says so, names the words it searched for, and
+   asks for one more detail or suggests `/list-projects`. It does not guess.
+
+5. **Stop there.** One last line names what to run next:
+   `/describe-project <name>`, `/resume-project <name>` or
+   `/unarchive-project <name>`. It adds no recommendations and starts,
+   resumes and changes nothing.
 
 ## /rename-project
 

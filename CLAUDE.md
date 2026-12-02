@@ -1,10 +1,10 @@
 # Working in this repository
 
-This repository is the one source of twelve Claude Code skills
+This repository is the one source of thirteen Claude Code skills
 (`new-project`, `resume-project`, `save-project`, `list-projects`,
-`describe-project`, `status-projects`, `rename-project`, `archive-project`,
-`unarchive-project`, `merge-project`, `split-project`, `delete-project`) and
-their documentation. It is public on GitHub.
+`describe-project`, `status-projects`, `find-project`, `rename-project`,
+`archive-project`, `unarchive-project`, `merge-project`, `split-project`,
+`delete-project`) and their documentation. It is public on GitHub.
 
 ## Layout
 
